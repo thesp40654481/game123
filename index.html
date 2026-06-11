@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBERPUNK ARCADE // PORTAL</title>
+  <!-- Google Fonts for Tech/Sci-Fi aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Cyberpunk Scanline Effect -->
+  <div class="scanlines"></div>
+  <div class="glow-overlay"></div>
+
+  <div class="app-container">
+    <!-- Main Header -->
+    <header class="game-header">
+      <div class="header-logo" id="logo-back-to-lobby" style="cursor: pointer;">
+        <span class="neon-text-blue">CYBER</span><span class="neon-text-pink">ARCADE</span>
+        <span class="system-status">// SYSTEM: ONLINE</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs">
+        <button id="tab-lobby" class="tab-btn active">LOBBY</button>
+        <button id="tab-defense" class="tab-btn">CYBER DEFENSE</button>
+        <button id="tab-tetris" class="tab-btn">CYBER TETRIS</button>
+        <button id="tab-omok" class="tab-btn">NEON GOMOKU</button>
+      </nav>
+      
+      <div class="header-controls">
+        <button id="btn-sound-bgm" class="control-btn toggle-btn btn-neon-cyan active" title="음악 켜기/끄기">
+          🎵 BGM: ON
+        </button>
+        <button id="btn-sound-sfx" class="control-btn toggle-btn btn-neon-magenta active" title="효과음 켜기/끄기">
+          🔊 SFX: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Arcade Lobby -->
+    <div id="view-lobby" class="arcade-view">
+      <div class="lobby-title-area">
+        <h1 class="neon-text-blue glitched">ARCADE MAIN LOBBY</h1>
+        <p class="lobby-subtitle">실행할 가상 가시화 시뮬레이션을 선택하십시오.</p>
+      </div>
+
+      <div class="lobby-grid">
+        <!-- Game 1 Card -->
+        <div class="game-card border-neon-cyan" id="card-defense">
+          <div class="game-card-icon">🌌</div>
+          <h2 class="neon-text-blue">CYBER DEFENSE</h2>
+          <p>악성 드론과 해커 보스의 침입으로부터 서버 중앙 코어를 방어하십시오. EMP 충격파 스킬 탑재!</p>
+          <div class="card-high-score">HIGH WAVE: <span id="score-def-val" class="neon-text-yellow">0</span></div>
+          <button class="action-btn btn-neon-cyan select-game-btn">INITIALIZE CORE</button>
+        </div>
+
+        <!-- Game 2 Card -->
+        <div class="game-card border-neon-magenta" id="card-tetris">
+          <div class="game-card-icon">🧩</div>
+          <h2 class="neon-text-pink">CYBER TETRIS</h2>
+          <p>떨어지는 네온 코어 블록들을 회전시키고 쌓아 라인을 클리어하십시오. 속도가 점차 빨라집니다.</p>
+          <div class="card-high-score">HIGH SCORE: <span id="score-tet-val" class="neon-text-yellow">0</span></div>
+          <button class="action-btn btn-neon-magenta select-game-btn">INITIALIZE MATRIX</button>
+        </div>
+
+        <!-- Game 3 Card -->
+        <div class="game-card border-neon-yellow" id="card-omok">
+          <div class="game-card-icon">⚫</div>
+          <h2 class="neon-text-yellow">NEON GOMOKU</h2>
+          <p>빛나는 오목판 위에 다섯 개의 네온 돌을 먼저 정렬하십시오. 오목 인공지능(AI)과 대전 가능!</p>
+          <div class="card-high-score">HIGH WINS (VS AI): <span id="score-omo-val" class="neon-text-yellow">0</span></div>
+          <button class="action-btn btn-neon-yellow select-game-btn">INITIALIZE GOMOKU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: Cyberpunk Tower Defense -->
+    <div id="view-defense" class="arcade-view hidden">
+      <div class="main-layout">
+        <!-- Left Panel: Stats and Controls -->
+        <aside class="panel side-panel left-panel">
+          <div class="panel-section">
+            <h2 class="section-title">STATUS</h2>
+            <!-- Base Integrity / HP -->
+            <div class="stat-box">
+              <div class="stat-label">BASE INTEGRITY</div>
+              <div class="stat-value neon-text-red" id="base-hp-val">100%</div>
+              <div class="progress-bar-container hp-bar-container">
+                <div class="progress-bar hp-bar" id="base-hp-bar" style="width: 100%;"></div>
+              </div>
+            </div>
+            <!-- Credits / Cash -->
+            <div class="stat-row">
+              <div class="stat-box half">
+                <div class="stat-label">CREDITS</div>
+                <div class="stat-value neon-text-yellow" id="credits-val">300</div>
+              </div>
+              <div class="stat-box half">
+                <div class="stat-label">WAVE</div>
+                <div class="stat-value neon-text-cyan" id="wave-val">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h2 class="section-title">CONTROLS</h2>
+            <div class="control-buttons">
+              <button id="btn-start-wave" class="action-btn btn-neon-green">
+                START NEXT WAVE
+              </button>
+              <!-- PLAYER EMP SKILL -->
+              <button id="btn-emp-skill" class="action-btn btn-neon-magenta">
+                ⚡ EMP SHOCKWAVE (1)
+              </button>
+              <div class="btn-group">
+                <button id="btn-speed-1x" class="speed-btn active">1X</button>
+                <button id="btn-speed-2x" class="speed-btn">2X</button>
+                <button id="btn-speed-4x" class="speed-btn">4X</button>
+              </div>
+              <button id="btn-auto-wave" class="toggle-btn-small btn-neon-cyan">
+                AUTO WAVE: OFF
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-section console-section">
+            <h2 class="section-title">SYSTEM CONSOLE</h2>
+            <div class="console-log" id="console-log">
+              <div>[SYS] DEFENSE PROTOCALS INITIALIZED.</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Game Canvas -->
+        <main class="game-canvas-container">
+          <div class="canvas-wrapper">
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+          </div>
+        </main>
+
+        <!-- Right Panel: Shop & Customization -->
+        <aside class="panel side-panel right-panel">
+          <div class="panel-section">
+            <h2 class="section-title">TOWER SHOP</h2>
+            <div class="shop-grid">
+              <div class="shop-item active-item" data-tower-type="laser" id="shop-laser">
+                <div class="shop-item-icon color-laser">🔫</div>
+                <div class="shop-item-info">
+                  <div class="shop-item-name">LASER TURRET</div>
+                  <div class="shop-item-desc">단일 대상 고속 레이저 공격</div>
+                  <div class="shop-item-cost">⚡ 100 CR</div>
+                </div>
+              </div>
+              <div class="shop-item" data-tower-type="plasma" id="shop-plasma">
+                <div class="shop-item-icon color-plasma">💥</div>
+                <div class="shop-item-info">
+                  <div class="shop-item-name">PLASMA CANNON</div>
+                  <div class="shop-item-desc">범위 폭발 대미지 투사체 발사</div>
+                  <div class="shop-item-cost">⚡ 175 CR</div>
+                </div>
+              </div>
+              <div class="shop-item" data-tower-type="stasis" id="shop-stasis">
+                <div class="shop-item-icon color-stasis">❄️</div>
+                <div class="shop-item-info">
+                  <div class="shop-item-name">STASIS DISRUPTER</div>
+                  <div class="shop-item-desc">주변 모든 적 둔화 펄스 방출</div>
+                  <div class="shop-item-cost">⚡ 125 CR</div>
+                </div>
+              </div>
+              <div class="shop-item" data-tower-type="railgun" id="shop-railgun">
+                <div class="shop-item-icon color-railgun">⚡</div>
+                <div class="shop-item-info">
+                  <div class="shop-item-name">RAILGUN</div>
+                  <div class="shop-item-desc">일직선 관통 광선 레이저 발사</div>
+                  <div class="shop-item-cost">⚡ 300 CR</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail/Upgrade Panel -->
+          <div class="panel-section" id="detail-panel">
+            <h2 class="section-title">SELECTION INFO</h2>
+            <div class="detail-content empty" id="detail-empty">
+              타워를 선택하여 세부 정보를 확인하십시오.
+            </div>
+            
+            <div class="detail-content hidden" id="detail-info">
+              <div class="detail-header">
+                <div class="detail-icon" id="detail-icon">🔫</div>
+                <div>
+                  <div class="detail-name" id="detail-name">LASER TURRET</div>
+                  <div class="detail-level" id="detail-level">LEVEL 1</div>
+                </div>
+              </div>
+              <div class="detail-stats">
+                <div class="detail-stat"><span>공격력 (DMG)</span><span class="neon-text-green" id="stat-dmg">12</span></div>
+                <div class="detail-stat"><span>사거리 (RNG)</span><span class="neon-text-cyan" id="stat-range">140</span></div>
+                <div class="detail-stat"><span>발사속도 (ROF)</span><span class="neon-text-yellow" id="stat-speed">2.2/s</span></div>
+                <div class="detail-stat"><span>누적 피해량</span><span class="neon-text-pink" id="stat-kills">0</span></div>
+              </div>
+              <div class="detail-actions">
+                <button id="btn-upgrade" class="action-btn btn-neon-green">UPGRADE (<span id="upgrade-cost">100</span>)</button>
+                <button id="btn-sell" class="action-btn btn-neon-red">SELL (<span id="sell-value">50</span>)</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Cyber Tetris -->
+    <div id="view-tetris" class="arcade-view hidden">
+      <div class="main-layout">
+        <!-- Tetris Left Panel (Stats) -->
+        <aside class="panel side-panel left-panel">
+          <div class="panel-section">
+            <h2 class="section-title">METRICS</h2>
+            <div class="stat-box">
+              <div class="stat-label">SCORE</div>
+              <div class="stat-value neon-text-yellow" id="tet-score">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">LINES CLEARED</div>
+              <div class="stat-value neon-text-cyan" id="tet-lines">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">CURRENT LEVEL</div>
+              <div class="stat-value neon-text-green" id="tet-level">1</div>
+            </div>
+          </div>
+          <div class="panel-section">
+            <h2 class="section-title">STATUS</h2>
+            <div id="tet-status" class="neon-text-blue">READY FOR MATRIX ACCESS</div>
+            <button id="btn-tet-play" class="action-btn btn-neon-green" style="margin-top: 15px;">START MATRIX</button>
+          </div>
+        </aside>
+
+        <!-- Tetris Center (Canvas) -->
+        <main class="game-canvas-container">
+          <div class="canvas-wrapper">
+            <canvas id="tetris-canvas" width="300" height="600"></canvas>
+          </div>
+        </main>
+
+        <!-- Tetris Right Panel (Hold / Next / Keys) -->
+        <aside class="panel side-panel right-panel">
+          <div class="panel-section" style="flex: 0 auto;">
+            <h2 class="section-title">BLOCK MODULE</h2>
+            <div style="display: flex; gap: 10px; justify-content: space-around;">
+              <div class="stat-box" style="flex: 1; text-align: center;">
+                <div class="stat-label">HOLD</div>
+                <canvas id="tet-hold-canvas" width="80" height="80" style="background: rgba(0,0,0,0.5); margin: 5px auto 0; border: 1px solid rgba(0,243,255,0.1);"></canvas>
+              </div>
+              <div class="stat-box" style="flex: 1; text-align: center;">
+                <div class="stat-label">NEXT</div>
+                <canvas id="tet-next-canvas" width="80" height="80" style="background: rgba(0,0,0,0.5); margin: 5px auto 0; border: 1px solid rgba(0,243,255,0.1);"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section" style="flex: 1;">
+            <h2 class="section-title">KEY CONFIG</h2>
+            <div class="intro-rules" style="margin-bottom: 0; padding: 12px;">
+              <ul style="font-size: 0.8rem; line-height: 1.5;">
+                <li><strong>← / →</strong>: 블록 좌우 이동</li>
+                <li><strong>↑</strong>: 블록 회전</li>
+                <li><strong>↓</strong>: 소프트 드롭 (가속)</li>
+                <li><strong>Space</strong>: 하드 드롭 (즉시 고정)</li>
+                <li><strong>C / Shift</strong>: 블록 홀드(저장)</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- VIEW 4: Neon Gomoku (Omok) -->
+    <div id="view-omok" class="arcade-view hidden">
+      <div class="main-layout">
+        <!-- Omok Left Panel -->
+        <aside class="panel side-panel left-panel">
+          <div class="panel-section">
+            <h2 class="section-title">GAME SETTING</h2>
+            <div class="control-buttons">
+              <button id="btn-omok-mode" class="action-btn btn-neon-cyan">MODE: VS AI</button>
+              <button id="btn-omok-restart" class="action-btn btn-neon-green">RESET BOARD</button>
+            </div>
+          </div>
+          
+          <div class="panel-section">
+            <h2 class="section-title">SIMULATOR STATUS</h2>
+            <div class="stat-box">
+              <div class="stat-label">TURN</div>
+              <div class="stat-value neon-text-blue" id="omok-turn-val" style="font-size: 1.25rem;">PLAYER 1 (흑)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">WINS vs AI</div>
+              <div class="stat-value neon-text-yellow" id="omok-wins-val">0</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Omok Center -->
+        <main class="game-canvas-container">
+          <div class="canvas-wrapper">
+            <canvas id="omok-canvas" width="600" height="600"></canvas>
+          </div>
+        </main>
+
+        <!-- Omok Right Panel -->
+        <aside class="panel side-panel right-panel" style="width: 250px;">
+          <h2 class="section-title">RULES</h2>
+          <div class="intro-rules" style="padding: 15px;">
+            <h3>🕹️ 대국 규칙</h3>
+            <ul style="font-size: 0.8rem; line-height: 1.5;">
+              <li>교대로 돌을 놓아 **가로, 세로, 대각선 방향** 중 하나로 돌 **5개**를 연달아 먼저 놓으면 승리합니다.</li>
+              <li>**흑돌**이 먼저 시작합니다.</li>
+              <li>AI 모드에서는 영리한 신경망 평가 알고리즘을 사용하므로, 빈틈없는 공격과 수비가 필수적입니다!</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen overlays for game states -->
+  <div class="overlay-screen hidden" id="game-over-screen">
+    <div class="overlay-box border-neon-red">
+      <h1 class="neon-text-red glitched">SYSTEM COMPROMISED</h1>
+      <p class="overlay-subtitle">핵심 중앙 장치가 해킹당해 파괴되었습니다.</p>
+      <div class="score-display">최종 생존 웨이브: <span id="final-wave-val" class="neon-text-cyan">0</span></div>
+      <button id="btn-restart" class="action-btn btn-neon-red large">RESTART PROTOCOL</button>
+    </div>
+  </div>
+
+  <div class="overlay-screen hidden" id="victory-screen">
+    <div class="overlay-box border-neon-green">
+      <h1 class="neon-text-green glitched">SYSTEM SECURED</h1>
+      <p class="overlay-subtitle">모든 보안 위협 웨이브를 무력화했습니다!</p>
+      <div class="score-display">적 처치 포인트: <span id="victory-score-val" class="neon-text-yellow">0</span></div>
+      <button id="btn-victory-restart" class="action-btn btn-neon-green large">REBOOT SYSTEM</button>
+    </div>
+  </div>
+
+  <!-- Intro Tutorial Overlay -->
+  <div class="overlay-screen hidden" id="intro-screen">
+    <div class="overlay-box border-neon-cyan intro-box">
+      <h1 class="neon-text-blue">CYBERPUNK DEFENSE</h1>
+      <p class="intro-ver">VERSION 1.0.0 // PROTOCOL: INTRUSION DETECTED</p>
+      
+      <div class="intro-rules">
+        <h3>🚨 작전 프로토콜 🚨</h3>
+        <ul>
+          <li>마그네틱 그리드(격자)를 따라 이동하는 악성 멀웨어(적)들을 물리치세요.</li>
+          <li>화면 오른쪽에서 <strong>방어 타워</strong>를 구매하고 격자판 빈 곳에 배치하세요.</li>
+          <li>기지 내 <strong>중앙 코어(Base HP)</strong>가 0이 되기 전에 적들을 막아내야 합니다.</li>
+          <li>10웨이브마다 주변 타워를 무력화하는 <strong>해커 보스(Hacker Boss)</strong>가 나타납니다.</li>
+        </ul>
+      </div>
+
+      <button id="btn-start-game" class="action-btn btn-neon-cyan large">INITIALIZE DEFENSE</button>
+    </div>
+  </div>
+
+  <!-- Script files in order of dependencies (without module type for direct browser file:// play) -->
+  <script src="./src/audio.js"></script>
+  <script src="./src/enemies.js"></script>
+  <script src="./src/towers.js"></script>
+  <script src="./src/canvas.js"></script>
+  <script src="./src/tetris.js"></script>
+  <script src="./src/omok.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
